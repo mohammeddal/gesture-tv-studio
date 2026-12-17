@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>استوديو الذكاء الاصطناعي · Gesture TV Studio</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="studio.css" />
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M6 4v16l14-8Z" fill="currentColor" />
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <path d="M7.5 5v14M16.5 5v14" stroke-width="4" />
+      </symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24">
+        <rect x="2" y="5.5" width="14" height="13" rx="3" />
+        <path d="m16 10 6-4v12l-6-4Z" />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path d="M3 20V5a2 2 0 0 1 2-2h5l3 3h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2Z" />
+        <path d="m10 10 5 3-5 3Z" fill="currentColor" />
+      </symbol>
+      <symbol id="i-demo" viewBox="0 0 24 24">
+        <rect x="2" y="4" width="20" height="14" rx="2" />
+        <path d="M8 21h8M10 8l5 3-5 3Z" />
+      </symbol>
+      <symbol id="i-screen" viewBox="0 0 24 24">
+        <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+      </symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24">
+        <path d="M3 6h8m4 0h6M3 18h3m4 0h11M3 12h12m4 0h2" />
+        <circle cx="13" cy="6" r="2" />
+        <circle cx="17" cy="12" r="2" />
+        <circle cx="8" cy="18" r="2" />
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24">
+        <path d="M3 20h18M5 16v-5m7 5V6m7 10V3" stroke-width="2.5" />
+      </symbol>
+      <symbol id="i-map" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.5" />
+        <ellipse cx="12" cy="12" rx="4" ry="9.5" />
+        <path d="M3 12h18M5 6.5q7 3 14 0M5 17.5q7-3 14 0" />
+      </symbol>
+      <symbol id="i-pair" viewBox="0 0 24 24">
+        <path
+          d="M12 2v20M9 5H4a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h5m6 0h5a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-5M7 9v6m10-4v4"
+        />
+      </symbol>
+      <symbol id="i-stat" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m9 16 6-8" />
+        <circle cx="8" cy="9" r="1" />
+        <circle cx="16" cy="15" r="1" />
+      </symbol>
+      <symbol id="i-record" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="4.7" fill="currentColor" stroke="none" />
+      </symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24">
+        <path d="M2 12q10-15 20 0Q12 27 2 12Z" />
+        <circle cx="12" cy="12" r="3" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="5" y="10" width="14" height="11" rx="2" />
+        <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6" /></symbol>
+    </svg>
+    <header>
+      <div class="bar">
+        <div class="brand">
+          <svg viewBox="0 0 48 43" class="mark">
+            <path d="M15 3H4v11m0 14v11h11M33 3h11v11m0 14v11H33" />
+            <path d="M15 18v7m6-13v19m6-16v13m6-10v7" stroke-width="3.8" />
+          </svg>
+          <h1>استوديو الذكاء الاصطناعي</h1>
+          <span>Gesture TV Studio</span>
+        </div>
+        <div class="privacy">
+          <svg><use href="#i-lock" /></svg><span>المعالجة على جهازك</span
+          ><b id="privacy">الكاميرا مغلقة</b>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div class="toolbar">
+        <div class="sources" aria-label="مصدر الصورة">
+          <button id="demo" aria-pressed="true">
+            <svg><use href="#i-demo" /></svg>عرض تجريبي
+          </button>
+          <button id="file">
+            <svg><use href="#i-file" /></svg>فيديو من جهازك
+          </button>
+          <input type="file" id="pick" accept="video/*" hidden />
+          <button id="camera">
+            <svg><use href="#i-camera" /></svg><span>تشغيل الكاميرا</span>
+          </button>
+        </div>
+        <button id="record" class="outline" title="يحفظ فيديو صامتاً على جهازك">
+          <svg><use href="#i-record" /></svg><span>تسجيل بلا صوت</span>
+        </button>
+      </div>
+      <div class="desk">
+        <section>
+          <div id="monitor">
+            <canvas
+              id="output"
+              width="1920"
+              height="1080"
+              aria-label="معاينة برنامج نبض السوق مع رسومات تتبع حركة اليد"
+            ></canvas>
+            <button id="resume" hidden>
+              <svg><use href="#i-play" /></svg>تشغيل العرض
+            </button>
+            <div class="controls" dir="ltr">
+              <button id="play" aria-label="إيقاف مؤقت">
+                <svg><use href="#i-pause" /></svg>
+              </button>
+              <span id="clock">00:00</span>
+              <input
+                type="range"
+                id="timeline"
+                min="0"
+                max="1000"
+                step="1"
+                value="0"
+                aria-label="موضع الفيديو"
+              />
+              <span id="duration">00:16</span>
+              <button id="overlay" dir="rtl" aria-pressed="true" title="إظهار الرسومات أو إخفاؤها">
+                <svg><use href="#i-eye" /></svg><span>الرسومات</span>
+              </button>
+              <button id="full" aria-label="ملء الشاشة" title="ملء الشاشة">
+                <svg><use href="#i-screen" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="status">
+            <div><i></i><strong id="status">محاكاة</strong></div>
+            <span id="description">محاكاة للإيماءات. جرّب الكاميرا أو اختر فيديو من جهازك.</span>
+          </div>
+          <div id="notice" role="status" hidden></div>
+        </section>
+        <aside>
+          <div class="heading">
+            <h2>مشاهد البرنامج</h2>
+            <button id="auto" hidden>تلقائي</button><span id="count" dir="ltr">01 / 04</span>
+          </div>
+          <div id="scenes">
+            <button data-scene="0" aria-pressed="true">
+              <svg><use href="#i-chart" /></svg
+              ><span>الرسم البياني<small>ارفع السبابة</small></span>
+            </button>
+            <button data-scene="1">
+              <svg><use href="#i-map" /></svg
+              ><span>خريطة الطلبات<small>ارفع السبابة والوسطى</small></span>
+            </button>
+            <button data-scene="2">
+              <svg><use href="#i-pair" /></svg><span>المقارنة<small>باعد بين يديك</small></span>
+            </button>
+            <button data-scene="3">
+              <svg><use href="#i-stat" /></svg
+              ><span>نسبة التغيّر<small>افتح كفّك وباعد بين أصابعك</small></span>
+            </button>
+          </div>
+          <div class="data">
+            <strong>طلبات متجر إلكتروني</strong>
+            <p id="summary">بيانات افتراضية لأربعة أسابيع</p>
+            <button class="outline" id="edit">
+              <svg><use href="#i-edit" /></svg>تعديل الأرقام
+            </button>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <dialog id="editor">
+      <form id="settings">
+        <div class="heading">
+          <h2>طلبات المتجر</h2>
+          <button type="button" id="dismiss" aria-label="إغلاق">
+            <svg><use href="#i-close" /></svg>
+          </button>
+        </div>
+        <p>أدخل عدد الطلبات لكل أسبوع لتحديث الرسم والمقارنة ونسبة التغيّر.</p>
+        <div class="fields">
+          <label>الأسبوع الأول<input required type="number" id="w0" min="1" max="99999" /></label>
+          <label>الأسبوع الثاني<input required type="number" id="w1" min="1" max="99999" /></label>
+          <label>الأسبوع الثالث<input required type="number" id="w2" min="1" max="99999" /></label>
+          <label>الأسبوع الرابع<input required type="number" id="w3" min="1" max="99999" /></label>
+        </div>
+        <p>
+          توزّع الخريطة طلبات الأسبوع الرابع افتراضياً بين الرياض ٤٥٪ ودبي ٣٥٪ والقاهرة ٢٠٪. تبقى
+          الأرقام على هذا الجهاز حتى إغلاق الصفحة.
+        </p>
+        <div class="actions">
+          <button id="save">تطبيق الأرقام</button
+          ><button type="button" id="reset">استعادة المثال</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>
